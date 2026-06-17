@@ -10,140 +10,54 @@
 <link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Work+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --preto:#15110D;
-  --superficie:#1E1812;
-  --superficie-2:#2A2117;
-  --borda:#3A2D1D;
-  --dourado:#E8A33D;
-  --dourado-claro:#F4C570;
-  --brasa:#C8492A;
-  --creme:#F7EFE1;
-  --creme-fraco:#BFB09A;
-  --selo:#4A3018;
-  --verde:#7A9A52;
-  --raio:16px;
-  --raio-sm:10px;
+  --preto:#15110D;--superficie:#1E1812;--superficie-2:#2A2117;
+  --borda:#3A2D1D;--dourado:#E8A33D;--dourado-claro:#F4C570;
+  --brasa:#C8492A;--creme:#F7EFE1;--creme-fraco:#BFB09A;
+  --selo:#4A3018;--verde:#7A9A52;--raio:16px;--raio-sm:10px;
   --fonte-display:'Titan One','Arial Black',sans-serif;
   --fonte-corpo:'Work Sans',-apple-system,BlinkMacSystemFont,sans-serif;
   --fonte-mono:'JetBrains Mono','Courier New',monospace;
 }
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;}
-body{
-  background:var(--preto);
-  color:var(--creme);
-  font-family:var(--fonte-corpo);
-  -webkit-font-smoothing:antialiased;
-  padding-bottom:120px;
-}
+body{background:var(--preto);color:var(--creme);font-family:var(--fonte-corpo);-webkit-font-smoothing:antialiased;padding-bottom:120px;}
 .container{max-width:560px;margin:0 auto;}
 :focus-visible{outline:2px solid var(--dourado-claro);outline-offset:2px;}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
 
 /* TOPO */
 .topo{position:relative;overflow:hidden;}
-.topo-fundo{
-  height:160px;
-  background:linear-gradient(180deg,rgba(21,17,13,0.4) 0%,rgba(21,17,13,0.95) 90%,var(--preto) 100%);
-  background-color:#2A1A08;
-}
-.topo-conteudo{
-  position:relative;
-  margin-top:-56px;
-  text-align:center;
-  padding:0 24px 18px;
-}
-.logo-badge{
-  width:96px;height:96px;border-radius:50%;
-  border:3px solid var(--preto);
-  box-shadow:0 0 0 3px var(--dourado),0 8px 18px rgba(0,0,0,0.5);
-  display:flex;align-items:center;justify-content:center;
-  margin:0 auto 10px;
-  background:var(--selo);
-  font-size:42px;
-}
-.topo h1{
-  font-family:var(--fonte-display);
-  font-size:28px;
-  color:var(--dourado);
-  margin:0 0 4px;
-  text-shadow:0 2px 0 rgba(0,0,0,0.4);
-}
+.topo-fundo{height:160px;background:linear-gradient(180deg,rgba(21,17,13,0.4) 0%,rgba(21,17,13,0.95) 90%,var(--preto) 100%);background-color:#2A1A08;}
+.topo-conteudo{position:relative;margin-top:-56px;text-align:center;padding:0 24px 18px;}
+.logo-badge{width:96px;height:96px;border-radius:50%;border:3px solid var(--preto);box-shadow:0 0 0 3px var(--dourado),0 8px 18px rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;background:var(--selo);font-size:42px;}
+.topo h1{font-family:var(--fonte-display);font-size:28px;color:var(--dourado);margin:0 0 4px;text-shadow:0 2px 0 rgba(0,0,0,0.4);}
 .topo .tagline{margin:0;color:var(--creme-fraco);font-size:14px;}
-
-/* AVISO */
-.aviso{
-  display:none;background:var(--brasa);color:var(--creme);
-  font-size:13px;padding:10px 18px;text-align:center;
-  gap:8px;align-items:center;justify-content:center;
-}
-.aviso.mostrar{display:flex;}
 
 /* SEÇÕES */
 main{padding:6px 18px 0;}
 .bloco{margin:24px 0;}
-.bloco h2{
-  font-family:var(--fonte-corpo);font-weight:800;font-size:13px;
-  letter-spacing:1.2px;text-transform:uppercase;color:var(--creme);
-  display:flex;align-items:center;gap:10px;margin:0 0 14px;
-}
-.bloco h2 .num{
-  width:22px;height:22px;border-radius:50%;
-  background:var(--dourado);color:var(--preto);
-  font-family:var(--fonte-mono);font-weight:700;font-size:12px;
-  display:flex;align-items:center;justify-content:center;flex:none;
-}
+.bloco h2{font-family:var(--fonte-corpo);font-weight:800;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:var(--creme);display:flex;align-items:center;gap:10px;margin:0 0 14px;}
+.bloco h2 .num{width:22px;height:22px;border-radius:50%;background:var(--dourado);color:var(--preto);font-family:var(--fonte-mono);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none;}
 .opcional{color:var(--creme-fraco);font-weight:500;text-transform:none;letter-spacing:0;font-size:12px;}
 
 /* CARRINHO */
-.carrinho-vazio{
-  text-align:center;padding:28px;
-  border:1.5px dashed var(--borda);border-radius:var(--raio);
-  color:var(--creme-fraco);font-size:13.5px;
-}
-.item-carrinho{
-  background:var(--superficie);border:1.5px solid var(--borda);
-  border-radius:var(--raio);padding:14px 16px;margin-bottom:10px;
-  display:flex;align-items:flex-start;gap:12px;
-}
+.carrinho-vazio{text-align:center;padding:28px;border:1.5px dashed var(--borda);border-radius:var(--raio);color:var(--creme-fraco);font-size:13.5px;}
+.item-carrinho{background:var(--superficie);border:1.5px solid var(--borda);border-radius:var(--raio);padding:14px 16px;margin-bottom:10px;display:flex;align-items:flex-start;gap:12px;}
 .item-carrinho .info{flex:1;min-width:0;}
 .item-carrinho .nome{font-weight:700;font-size:14.5px;color:var(--creme);}
 .item-carrinho .detalhe{font-size:12px;color:var(--creme-fraco);margin-top:3px;}
 .item-carrinho .preco-item{font-family:var(--fonte-mono);font-weight:700;color:var(--dourado-claro);font-size:14px;margin-top:4px;}
-.btn-remover{
-  background:none;border:none;color:var(--creme-fraco);cursor:pointer;
-  padding:4px;border-radius:6px;display:flex;align-items:center;
-  transition:color .15s;
-}
+.btn-remover{background:none;border:none;color:var(--creme-fraco);cursor:pointer;padding:4px;border-radius:6px;display:flex;align-items:center;}
 .btn-remover:hover{color:var(--brasa);}
-.btn-remover svg{width:18px;height:18px;}
 
-/* QUANTIDADE */
-.ctrl-qtd{
-  display:flex;align-items:center;gap:10px;margin-top:8px;
-}
-.ctrl-qtd button{
-  width:30px;height:30px;border-radius:50%;
-  background:var(--superficie-2);border:1.5px solid var(--borda);
-  color:var(--creme);font-size:18px;line-height:1;
-  cursor:pointer;display:flex;align-items:center;justify-content:center;
-  font-family:var(--fonte-mono);
-}
+/* CONTROLE QUANTIDADE */
+.ctrl-qtd{display:flex;align-items:center;gap:10px;margin-top:8px;}
+.ctrl-qtd button{width:30px;height:30px;border-radius:50%;background:var(--superficie-2);border:1.5px solid var(--borda);color:var(--creme);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:var(--fonte-mono);}
 .ctrl-qtd button:hover{border-color:var(--dourado);}
-.ctrl-qtd .qtd-num{
-  font-family:var(--fonte-mono);font-weight:700;font-size:15px;
-  min-width:24px;text-align:center;color:var(--creme);
-}
+.ctrl-qtd .qtd-num{font-family:var(--fonte-mono);font-weight:700;font-size:15px;min-width:24px;text-align:center;}
 
-/* CARDS DE COMBO */
+/* CARDS COMBO */
 .grade-combos{display:flex;flex-direction:column;gap:10px;}
-.cartao-combo{
-  background:var(--superficie);border:1.5px solid var(--borda);
-  border-radius:var(--raio);padding:14px 16px;
-  display:flex;justify-content:space-between;align-items:center;gap:12px;
-  cursor:pointer;text-align:left;width:100%;
-  transition:border-color .15s,background .15s;
-}
+.cartao-combo{background:var(--superficie);border:1.5px solid var(--borda);border-radius:var(--raio);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;text-align:left;width:100%;}
 .cartao-combo:hover{border-color:var(--dourado-claro);}
 .cartao-combo .info{flex:1;min-width:0;}
 .cartao-combo .nome{font-weight:700;font-size:15px;color:var(--creme);}
@@ -151,125 +65,66 @@ main{padding:6px 18px 0;}
 .cartao-combo .precos{flex:none;text-align:right;}
 .cartao-combo .preco{font-family:var(--fonte-mono);font-weight:700;color:var(--dourado-claro);font-size:15px;}
 .cartao-combo .preco-original{font-family:var(--fonte-mono);font-size:11px;color:var(--creme-fraco);text-decoration:line-through;display:block;}
-.btn-adicionar{
-  background:var(--dourado);border:none;border-radius:999px;
-  color:var(--preto);font-weight:800;font-size:12px;
-  padding:7px 14px;cursor:pointer;white-space:nowrap;flex:none;
-  font-family:var(--fonte-corpo);
-}
-.btn-adicionar:active{opacity:.85;}
+.btn-adicionar{background:var(--dourado);border:none;border-radius:999px;color:var(--preto);font-weight:800;font-size:12px;padding:7px 14px;cursor:pointer;white-space:nowrap;flex:none;font-family:var(--fonte-corpo);}
 
-/* CHIPS */
-.chips{display:flex;flex-wrap:wrap;gap:9px;}
-.chip{
-  background:var(--superficie);border:1.5px solid var(--borda);
-  color:var(--creme);border-radius:999px;padding:10px 16px;
-  font-size:14px;font-weight:600;cursor:pointer;
-  display:flex;align-items:center;gap:7px;font-family:var(--fonte-corpo);
-}
-.chip svg{width:15px;height:15px;flex:none;}
-.chip.selecionado{background:var(--dourado);border-color:var(--dourado);color:var(--preto);}
-.chip .extra{font-family:var(--fonte-mono);font-size:11px;opacity:.85;}
+/* MOLHOS E BEBIDAS COM QUANTIDADE */
+.lista-qtd{display:flex;flex-direction:column;gap:8px;}
+.item-qtd{background:var(--superficie);border:1.5px solid var(--borda);border-radius:var(--raio-sm);padding:12px 14px;display:flex;align-items:center;gap:12px;}
+.item-qtd .nome-item{flex:1;font-size:14px;font-weight:600;color:var(--creme);}
+.item-qtd .preco-extra{font-family:var(--fonte-mono);font-size:12px;color:var(--creme-fraco);}
+.item-qtd .ctrl-qtd{margin-top:0;}
 
 /* CAMPOS */
 label{display:block;font-size:13px;font-weight:600;color:var(--creme-fraco);margin-bottom:14px;}
-input[type=text],input[type=tel],input[type=number],textarea{
-  width:100%;margin-top:6px;
-  background:var(--superficie);border:1.5px solid var(--borda);
-  border-radius:var(--raio-sm);padding:13px 14px;
-  color:var(--creme);font-family:var(--fonte-corpo);font-size:15px;
-}
+input[type=text],input[type=tel],input[type=number],textarea{width:100%;margin-top:6px;background:var(--superficie);border:1.5px solid var(--borda);border-radius:var(--raio-sm);padding:13px 14px;color:var(--creme);font-family:var(--fonte-corpo);font-size:15px;}
 input::placeholder,textarea::placeholder{color:#6E6253;}
 textarea{resize:vertical;min-height:64px;}
 .linha-dupla{display:grid;grid-template-columns:1fr 1.5fr;gap:10px;}
 .campo-autocomplete{position:relative;}
-.sugestoes{
-  position:absolute;left:0;right:0;top:100%;margin-top:4px;
-  background:var(--superficie-2);border:1.5px solid var(--borda);
-  border-radius:var(--raio-sm);max-height:220px;overflow-y:auto;
-  z-index:30;box-shadow:0 10px 24px rgba(0,0,0,0.5);display:none;
-}
+.sugestoes{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:var(--superficie-2);border:1.5px solid var(--borda);border-radius:var(--raio-sm);max-height:220px;overflow-y:auto;z-index:30;box-shadow:0 10px 24px rgba(0,0,0,0.5);display:none;}
 .sugestoes.mostrar{display:block;}
-.sugestao-item{
-  display:flex;gap:9px;align-items:flex-start;
-  width:100%;text-align:left;background:none;border:none;
-  color:var(--creme);font-family:var(--fonte-corpo);font-size:13px;
-  padding:11px 13px;cursor:pointer;border-bottom:1px solid var(--borda);line-height:1.35;
-}
+.sugestao-item{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;background:none;border:none;color:var(--creme);font-family:var(--fonte-corpo);font-size:13px;padding:11px 13px;cursor:pointer;border-bottom:1px solid var(--borda);line-height:1.35;}
 .sugestao-item:last-child{border-bottom:none;}
 .sugestao-item:hover{background:rgba(232,163,61,0.1);}
-.sugestao-item svg{width:15px;height:15px;flex:none;margin-top:1px;color:var(--dourado);}
 .sugestao-carregando{padding:11px 13px;font-size:13px;color:var(--creme-fraco);}
 
-/* CAMPO TROCO */
-.campo-troco{
-  margin-top:12px;display:none;
-  background:var(--superficie-2);border:1.5px solid var(--borda);
-  border-radius:var(--raio-sm);padding:14px;
-}
+/* CHIPS PAGAMENTO */
+.chips{display:flex;flex-wrap:wrap;gap:9px;}
+.chip{background:var(--superficie);border:1.5px solid var(--borda);color:var(--creme);border-radius:999px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:7px;font-family:var(--fonte-corpo);}
+.chip.selecionado{background:var(--dourado);border-color:var(--dourado);color:var(--preto);}
+
+/* TROCO */
+.campo-troco{margin-top:12px;display:none;background:var(--superficie-2);border:1.5px solid var(--borda);border-radius:var(--raio-sm);padding:14px;}
 .campo-troco.mostrar{display:block;}
 .campo-troco p{margin:0 0 10px;font-size:13px;color:var(--creme-fraco);}
 .campo-troco input{margin-top:0;}
 
 /* BARRA FIXA */
-.barra-fixa{
-  position:fixed;left:0;right:0;bottom:0;
-  background:var(--superficie);border-top:1.5px solid var(--borda);
-  padding:14px 18px calc(14px + env(safe-area-inset-bottom));
-  display:flex;align-items:center;gap:14px;
-  max-width:560px;margin:0 auto;
-}
-.barra-fixa::before{
-  content:"";position:absolute;top:-7px;left:0;right:0;height:14px;
-  background-image:radial-gradient(circle at 14px 7px,var(--preto) 7px,transparent 7.5px);
-  background-size:28px 14px;background-repeat:repeat-x;
-}
+.barra-fixa{position:fixed;left:0;right:0;bottom:0;background:var(--superficie);border-top:1.5px solid var(--borda);padding:14px 18px calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;max-width:560px;margin:0 auto;}
+.barra-fixa::before{content:"";position:absolute;top:-7px;left:0;right:0;height:14px;background-image:radial-gradient(circle at 14px 7px,var(--preto) 7px,transparent 7.5px);background-size:28px 14px;background-repeat:repeat-x;}
 .resumo{flex:1;min-width:0;}
 .resumo-label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--creme-fraco);}
 .resumo-valor{font-family:var(--fonte-mono);font-weight:700;font-size:21px;color:var(--dourado-claro);}
-#botaoConfirmar{
-  flex:none;background:var(--dourado);color:var(--preto);border:none;border-radius:999px;
-  padding:14px 22px;font-family:var(--fonte-corpo);font-weight:800;font-size:14px;cursor:pointer;
-}
+#botaoConfirmar{flex:none;background:var(--dourado);color:var(--preto);border:none;border-radius:999px;padding:14px 22px;font-family:var(--fonte-corpo);font-weight:800;font-size:14px;cursor:pointer;}
 #botaoConfirmar:disabled{background:var(--borda);color:var(--creme-fraco);cursor:not-allowed;}
 
-/* OVERLAY SUCESSO */
-.overlay{
-  position:fixed;inset:0;background:rgba(10,8,6,0.9);
-  display:none;align-items:center;justify-content:center;padding:22px;z-index:100;
-}
+/* OVERLAY */
+.overlay{position:fixed;inset:0;background:rgba(10,8,6,0.9);display:none;align-items:center;justify-content:center;padding:22px;z-index:100;}
 .overlay.mostrar{display:flex;}
-.ticket{
-  background:var(--superficie);border:1.5px solid var(--borda);border-radius:var(--raio);
-  max-width:380px;width:100%;padding:28px 24px 24px;text-align:center;
-  max-height:86vh;overflow-y:auto;
-}
-.ticket .icone-sucesso{
-  width:54px;height:54px;border-radius:50%;background:var(--verde);
-  display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:var(--preto);
-}
+.ticket{background:var(--superficie);border:1.5px solid var(--borda);border-radius:var(--raio);max-width:380px;width:100%;padding:28px 24px 24px;text-align:center;max-height:86vh;overflow-y:auto;}
+.ticket .icone-sucesso{width:54px;height:54px;border-radius:50%;background:var(--verde);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:var(--preto);}
 .ticket .icone-sucesso svg{width:28px;height:28px;}
 .ticket h2{font-family:var(--fonte-display);color:var(--dourado);font-size:22px;margin:0 0 8px;}
 .ticket p{color:var(--creme-fraco);font-size:13px;margin:0 0 18px;line-height:1.5;}
-.ticket-resumo{
-  text-align:left;border-top:1.5px dashed var(--borda);border-bottom:1.5px dashed var(--borda);
-  padding:14px 0;margin-bottom:18px;font-size:13px;
-}
+.ticket-resumo{text-align:left;border-top:1.5px dashed var(--borda);border-bottom:1.5px dashed var(--borda);padding:14px 0;margin-bottom:18px;font-size:13px;}
 .ticket-resumo div{display:flex;justify-content:space-between;gap:10px;padding:3px 0;color:var(--creme-fraco);}
 .ticket-resumo div b{color:var(--creme);font-weight:600;text-align:right;}
 .ticket-resumo .total-linha b{color:var(--dourado-claro);font-family:var(--fonte-mono);}
-#botaoNovoPedido{
-  width:100%;background:var(--dourado);color:var(--preto);border:none;border-radius:999px;
-  padding:14px;font-family:var(--fonte-corpo);font-weight:800;font-size:14px;cursor:pointer;
-}
+#botaoNovoPedido{width:100%;background:var(--dourado);color:var(--preto);border:none;border-radius:999px;padding:14px;font-family:var(--fonte-corpo);font-weight:800;font-size:14px;cursor:pointer;}
 footer{text-align:center;padding:18px;color:var(--creme-fraco);font-size:11px;}
 </style>
 </head>
 <body>
-
-<div class="aviso mostrar" id="avisoConfig">
-  ⚠ Sistema ainda não conectado ao banco de dados — cole as credenciais do Firebase no código.
-</div>
 
 <header class="topo">
   <div class="topo-fundo"></div>
@@ -283,7 +138,6 @@ footer{text-align:center;padding:18px;color:var(--creme-fraco);font-size:11px;}
 <div class="container">
 <main>
 
-  <!-- CARRINHO -->
   <section class="bloco">
     <h2><span class="num">🛒</span> Seu pedido</h2>
     <div id="listaCarrinho">
@@ -291,25 +145,21 @@ footer{text-align:center;padding:18px;color:var(--creme-fraco);font-size:11px;}
     </div>
   </section>
 
-  <!-- COMBOS -->
   <section class="bloco">
     <h2><span class="num">1</span> Adicionar combo</h2>
     <div class="grade-combos" id="listaCombos"></div>
   </section>
 
-  <!-- MOLHOS -->
   <section class="bloco">
-    <h2><span class="num">2</span> Qual molho?</h2>
-    <div class="chips" id="listaMolhos"></div>
+    <h2><span class="num">2</span> Molhos</h2>
+    <div class="lista-qtd" id="listaMolhos"></div>
   </section>
 
-  <!-- BEBIDAS -->
   <section class="bloco">
-    <h2><span class="num">3</span> Bebida extra <span class="opcional">(opcional)</span></h2>
-    <div class="chips" id="listaBebidas"></div>
+    <h2><span class="num">3</span> Bebidas <span class="opcional">(opcional)</span></h2>
+    <div class="lista-qtd" id="listaBebidas"></div>
   </section>
 
-  <!-- DADOS -->
   <section class="bloco">
     <h2><span class="num">4</span> Seus dados</h2>
     <label>Nome completo
@@ -320,7 +170,6 @@ footer{text-align:center;padding:18px;color:var(--creme-fraco);font-size:11px;}
     </label>
   </section>
 
-  <!-- ENDEREÇO -->
   <section class="bloco">
     <h2><span class="num">5</span> Endereço de entrega</h2>
     <label class="campo-autocomplete">Rua / Avenida
@@ -328,32 +177,25 @@ footer{text-align:center;padding:18px;color:var(--creme-fraco);font-size:11px;}
       <div class="sugestoes" id="sugestoesEndereco"></div>
     </label>
     <div class="linha-dupla">
-      <label>Número
-        <input type="text" id="campoNumero" placeholder="Nº" inputmode="numeric">
-      </label>
-      <label>Bairro
-        <input type="text" id="campoBairro" placeholder="Bairro">
-      </label>
+      <label>Número<input type="text" id="campoNumero" placeholder="Nº" inputmode="numeric"></label>
+      <label>Bairro<input type="text" id="campoBairro" placeholder="Bairro"></label>
     </div>
     <label>Ponto de referência <span class="opcional">(opcional)</span>
       <input type="text" id="campoReferencia" placeholder="Ex: casa amarela, perto do mercado">
     </label>
   </section>
 
-  <!-- PAGAMENTO -->
   <section class="bloco">
     <h2><span class="num">6</span> Forma de pagamento</h2>
     <div class="chips" id="listaPagamento"></div>
     <div class="campo-troco" id="campoTroco">
-      <p>💵 Troco para quanto? (valor total: <span id="totalParaTroco">R$ 0,00</span>)</p>
-      <label style="margin:0">
-        Troco para
-        <input type="number" id="valorTroco" placeholder="Ex: 50.00" min="0" step="0.01" inputmode="decimal">
+      <p>💵 Qual nota você vai usar pra pagar? (total: <span id="totalParaTroco">R$ 0,00</span>)</p>
+      <label style="margin:0">Vou pagar com
+        <input type="number" id="valorTroco" placeholder="Ex: 50,00" min="0" step="0.01" inputmode="decimal">
       </label>
     </div>
   </section>
 
-  <!-- OBS -->
   <section class="bloco">
     <h2><span class="num">7</span> Observações <span class="opcional">(opcional)</span></h2>
     <textarea id="campoObs" placeholder="Ex: sem cebola, pouco sal, ponto da pimenta..."></textarea>
@@ -388,9 +230,6 @@ footer{text-align:center;padding:18px;color:var(--creme-fraco);font-size:11px;}
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
 import { getFirestore, doc, getDoc, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
 
-/* =====================================================================
-   COLE AQUI A CONFIGURAÇÃO DO FIREBASE (igual nos 3 arquivos)
-   ===================================================================== */
 const firebaseConfig = {
   apiKey: "AIzaSyChLCz_oV36K-hddzAzDTVYo7WXNKH1fw8",
   authDomain: "santo-frango-b8deb.firebaseapp.com",
@@ -399,76 +238,62 @@ const firebaseConfig = {
   messagingSenderId: "42747726573",
   appId: "1:42747726573:web:4eee5e05d3095219f09ae4"
 };
-/* ===================================================================== */
 
 let db = null, firebaseOk = false;
 try {
-  if (firebaseConfig.apiKey !== "COLE_AQUI") {
-    const app = initializeApp(firebaseConfig);
-    db = getFirestore(app);
-    firebaseOk = true;
-    document.getElementById('avisoConfig').classList.remove('mostrar');
-  }
+  const app = initializeApp(firebaseConfig);
+  db = getFirestore(app);
+  firebaseOk = true;
 } catch(e) { console.error(e); }
 
-/* ---------- Cardápio padrão ---------- */
 const CARDAPIO_PADRAO = {
-  combos: [
-    {id:'c1', nome:"Combo Família", descricao:"500g de frango + batata frita + anéis de cebola", preco:87.90, disponivel:true},
-    {id:'c2', nome:"Combo Amigos + Coca 2L", descricao:"500g de frango + 500g de batata + Coca-Cola 2L", preco:88.90, precoOriginal:90.00, disponivel:true},
-    {id:'c3', nome:"Combo Amigos", descricao:"500g de filé de frango + 500g de batata frita", preco:74.90, precoOriginal:89.90, disponivel:true},
-    {id:'c4', nome:"Combo Tank", descricao:"500g de frango + 200g de batata frita", preco:55.90, disponivel:true},
-    {id:'c5', nome:"Combo X", descricao:"250g de frango + porção de batata", preco:39.90, precoOriginal:52.00, disponivel:true},
-    {id:'c6', nome:"Combo Individual 1", descricao:"200g de frango + porção individual de batata", preco:30.00, disponivel:true},
-    {id:'c7', nome:"Combo Individual 2", descricao:"Frango + batata, porção individual", preco:28.00, disponivel:true},
-    {id:'c8', nome:"Caixa 1,2kg + Tuchauá", descricao:"1,2kg de frango com batata + Tuchauá", preco:90.84, disponivel:true},
-    {id:'c9', nome:"1kg de Frango", descricao:"1kg de frango empanado", preco:80.00, disponivel:true},
-    {id:'c10', nome:"500g + Coca 600ml", descricao:"500g de frango + Coca-Cola 600ml", preco:47.90, disponivel:true},
-    {id:'c11', nome:"500g de Frango", descricao:"Meio quilo de frango empanado", preco:39.99, precoOriginal:50.00, disponivel:true},
-    {id:'c12', nome:"Anéis de Cebola", descricao:"300g de anéis de cebola empanados", preco:35.00, disponivel:true},
-    {id:'c13', nome:"Batata Frita", descricao:"300g de batata frita", preco:25.00, disponivel:true}
+  combos:[
+    {id:'c1',nome:"Combo Família",descricao:"500g de frango + batata frita + anéis de cebola",preco:87.90,disponivel:true},
+    {id:'c2',nome:"Combo Amigos + Coca 2L",descricao:"500g de frango + 500g de batata + Coca-Cola 2L",preco:88.90,precoOriginal:90.00,disponivel:true},
+    {id:'c3',nome:"Combo Amigos",descricao:"500g de filé de frango + 500g de batata frita",preco:74.90,precoOriginal:89.90,disponivel:true},
+    {id:'c4',nome:"Combo Tank",descricao:"500g de frango + 200g de batata frita",preco:55.90,disponivel:true},
+    {id:'c5',nome:"Combo X",descricao:"250g de frango + porção de batata",preco:39.90,precoOriginal:52.00,disponivel:true},
+    {id:'c6',nome:"Combo Individual 1",descricao:"200g de frango + porção individual de batata",preco:30.00,disponivel:true},
+    {id:'c7',nome:"Combo Individual 2",descricao:"Frango + batata, porção individual",preco:28.00,disponivel:true},
+    {id:'c8',nome:"Caixa 1,2kg + Tuchauá",descricao:"1,2kg de frango com batata + Tuchauá",preco:90.84,disponivel:true},
+    {id:'c9',nome:"1kg de Frango",descricao:"1kg de frango empanado",preco:80.00,disponivel:true},
+    {id:'c10',nome:"500g + Coca 600ml",descricao:"500g de frango + Coca-Cola 600ml",preco:47.90,disponivel:true},
+    {id:'c11',nome:"500g de Frango",descricao:"Meio quilo de frango empanado",preco:39.99,precoOriginal:50.00,disponivel:true},
+    {id:'c12',nome:"Anéis de Cebola",descricao:"300g de anéis de cebola empanados",preco:35.00,disponivel:true},
+    {id:'c13',nome:"Batata Frita",descricao:"300g de batata frita",preco:25.00,disponivel:true}
   ],
-  molhos: [
-    {nome:"Barbecue", disponivel:true},
-    {nome:"Mostarda e Mel", disponivel:true},
-    {nome:"Maionese da Casa", disponivel:true},
-    {nome:"Ranch", disponivel:true},
-    {nome:"Pimenta", disponivel:true}
+  molhos:[
+    {nome:"Barbecue",disponivel:true},{nome:"Mostarda e Mel",disponivel:true},
+    {nome:"Maionese da Casa",disponivel:true},{nome:"Ranch",disponivel:true},{nome:"Pimenta",disponivel:true}
   ],
-  bebidas: [
-    {nome:"Coca-Cola 600ml", preco:8.00, disponivel:true},
-    {nome:"Coca-Cola 2L", preco:15.00, disponivel:true},
-    {nome:"Tuchauá 2L", preco:12.00, disponivel:true},
-    {nome:"Água", preco:4.00, disponivel:true}
+  bebidas:[
+    {nome:"Coca-Cola 600ml",preco:8.00,disponivel:true},{nome:"Coca-Cola 2L",preco:15.00,disponivel:true},
+    {nome:"Tuchauá 2L",preco:12.00,disponivel:true},{nome:"Água",preco:4.00,disponivel:true}
   ],
-  taxaEntrega: 6.00,
-  formasPagamento: ["Pix","Dinheiro","Cartão (na entrega)"]
+  taxaEntrega:6.00,
+  formasPagamento:["Pix","Dinheiro","Cartão (na entrega)"]
 };
 
 let cardapioAtual = CARDAPIO_PADRAO;
-let carrinho = []; // [{combo, qtd}]
-let molhoSelecionado = null;
-let bebidaSelecionada = null;
+let carrinho = [];
+let molhos = {}; // {nome: qtd}
+let bebidas = {}; // {nome: qtd}
 let pagamentoSelecionado = null;
-
 const $ = id => document.getElementById(id);
+const fmt = v => "R$ " + (v||0).toFixed(2).replace('.',',');
 
-function fmt(v){ return "R$ " + (v||0).toFixed(2).replace('.',','); }
+function totalCarrinho(){ return carrinho.reduce((s,i)=>s+i.combo.preco*i.qtd,0); }
+function totalMolhos(){ return 0; }
+function totalBebidas(){
+  return (cardapioAtual.bebidas||[]).filter(b=>b.disponivel!==false).reduce((s,b)=>{
+    return s + (bebidas[b.nome]||0) * (b.preco||0);
+  },0);
+}
+function totalGeral(){ return totalCarrinho() + totalBebidas() + (cardapioAtual.taxaEntrega||0); }
 
-/* ---- Carrinho ---- */
-function totalCarrinho(){
-  return carrinho.reduce((s,item)=> s + item.combo.preco * item.qtd, 0);
-}
-function totalGeral(){
-  const beb = bebidaSelecionada && bebidaSelecionada.nome !== 'Sem bebida' ? (bebidaSelecionada.preco||0) : 0;
-  return totalCarrinho() + beb + (cardapioAtual.taxaEntrega||0);
-}
 function renderCarrinho(){
   const el = $('listaCarrinho');
-  if(!carrinho.length){
-    el.innerHTML = '<div class="carrinho-vazio">Nenhum item adicionado ainda.<br>Escolha um combo abaixo 👇</div>';
-    return;
-  }
+  if(!carrinho.length){ el.innerHTML='<div class="carrinho-vazio">Nenhum item adicionado ainda.<br>Escolha um combo abaixo 👇</div>'; return; }
   el.innerHTML = carrinho.map((item,i)=>`
     <div class="item-carrinho">
       <div class="info">
@@ -479,34 +304,26 @@ function renderCarrinho(){
           <span class="qtd-num">${item.qtd}</span>
           <button type="button" onclick="alterarQtd(${i},1)">+</button>
         </div>
-        <div class="preco-item">${fmt(item.combo.preco * item.qtd)}</div>
+        <div class="preco-item">${fmt(item.combo.preco*item.qtd)}</div>
       </div>
-      <button class="btn-remover" type="button" onclick="removerItem(${i})" title="Remover">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+      <button class="btn-remover" type="button" onclick="removerItem(${i})">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
       </button>
-    </div>
-  `).join('');
-  atualizarTotal();
+    </div>`).join('');
+  atualizarTotal(); validar();
 }
-window.alterarQtd = function(i, delta){
-  carrinho[i].qtd = Math.max(1, carrinho[i].qtd + delta);
-  renderCarrinho(); validar();
-};
-window.removerItem = function(i){
-  carrinho.splice(i,1);
-  renderCarrinho(); validar();
-};
+window.alterarQtd = (i,d)=>{ carrinho[i].qtd=Math.max(1,carrinho[i].qtd+d); renderCarrinho(); };
+window.removerItem = i=>{ carrinho.splice(i,1); renderCarrinho(); validar(); };
+
 function adicionarCombo(combo){
   const ex = carrinho.find(c=>c.combo.id===combo.id);
-  if(ex){ ex.qtd++; }
-  else { carrinho.push({combo, qtd:1}); }
+  if(ex) ex.qtd++; else carrinho.push({combo,qtd:1});
   renderCarrinho(); validar();
 }
 
-/* ---- Renders ---- */
 function renderCombos(){
-  const combos = (cardapioAtual.combos||[]).filter(c=>c.disponivel!==false);
-  $('listaCombos').innerHTML = combos.map(c=>`
+  const lista = (cardapioAtual.combos||[]).filter(c=>c.disponivel!==false);
+  $('listaCombos').innerHTML = lista.map(c=>`
     <div class="cartao-combo">
       <span class="info">
         <span class="nome">${c.nome}</span>
@@ -517,190 +334,178 @@ function renderCombos(){
         <span class="preco">${fmt(c.preco)}</span>
       </span>
       <button class="btn-adicionar" type="button" data-id="${c.id}">+ Adicionar</button>
-    </div>
-  `).join('');
+    </div>`).join('');
   $('listaCombos').querySelectorAll('.btn-adicionar').forEach(btn=>{
-    btn.addEventListener('click',()=>{
-      const c = combos.find(x=>x.id===btn.dataset.id);
-      if(c) adicionarCombo(c);
-    });
+    btn.addEventListener('click',()=>{ const c=lista.find(x=>x.id===btn.dataset.id); if(c) adicionarCombo(c); });
   });
 }
 
 function renderMolhos(){
-  const molhos = (cardapioAtual.molhos||[]).filter(m=>m.disponivel!==false);
-  $('listaMolhos').innerHTML = molhos.map((m,i)=>`
-    <button type="button" class="chip" data-i="${i}">🥫 ${m.nome}</button>`).join('');
-  $('listaMolhos').querySelectorAll('.chip').forEach(btn=>{
-    btn.addEventListener('click',()=>{
-      molhoSelecionado = molhos[+btn.dataset.i].nome;
-      $('listaMolhos').querySelectorAll('.chip').forEach(b=>b.classList.remove('selecionado'));
-      btn.classList.add('selecionado'); validar();
-    });
-  });
+  const lista = (cardapioAtual.molhos||[]).filter(m=>m.disponivel!==false);
+  $('listaMolhos').innerHTML = lista.map(m=>`
+    <div class="item-qtd">
+      <span class="nome-item">${m.nome}</span>
+      <div class="ctrl-qtd">
+        <button type="button" onclick="alterarMolho('${m.nome}',-1)">−</button>
+        <span class="qtd-num" id="qtdMolho_${m.nome.replace(/\s/g,'_')}">${molhos[m.nome]||0}</span>
+        <button type="button" onclick="alterarMolho('${m.nome}',1)">+</button>
+      </div>
+    </div>`).join('');
 }
+window.alterarMolho = (nome,d)=>{
+  molhos[nome] = Math.max(0,(molhos[nome]||0)+d);
+  const el = document.getElementById('qtdMolho_'+nome.replace(/\s/g,'_'));
+  if(el) el.textContent = molhos[nome];
+  validar();
+};
 
 function renderBebidas(){
-  const bebidas = [{nome:"Sem bebida",preco:0}].concat((cardapioAtual.bebidas||[]).filter(b=>b.disponivel!==false));
-  $('listaBebidas').innerHTML = bebidas.map((b,i)=>`
-    <button type="button" class="chip" data-i="${i}">🥤 ${b.nome}${b.preco?` <span class="extra">+${fmt(b.preco)}</span>`:''}</button>`).join('');
-  $('listaBebidas').querySelectorAll('.chip').forEach(btn=>{
-    btn.addEventListener('click',()=>{
-      bebidaSelecionada = bebidas[+btn.dataset.i];
-      $('listaBebidas').querySelectorAll('.chip').forEach(b=>b.classList.remove('selecionado'));
-      btn.classList.add('selecionado'); atualizarTotal(); validar();
-    });
-  });
+  const lista = (cardapioAtual.bebidas||[]).filter(b=>b.disponivel!==false);
+  $('listaBebidas').innerHTML = lista.map(b=>`
+    <div class="item-qtd">
+      <span class="nome-item">${b.nome}</span>
+      <span class="preco-extra">${fmt(b.preco)} cada</span>
+      <div class="ctrl-qtd">
+        <button type="button" onclick="alterarBebida('${b.nome}',-1)">−</button>
+        <span class="qtd-num" id="qtdBebida_${b.nome.replace(/\s/g,'_')}">${bebidas[b.nome]||0}</span>
+        <button type="button" onclick="alterarBebida('${b.nome}',1)">+</button>
+      </div>
+    </div>`).join('');
 }
+window.alterarBebida = (nome,d)=>{
+  bebidas[nome] = Math.max(0,(bebidas[nome]||0)+d);
+  const el = document.getElementById('qtdBebida_'+nome.replace(/\s/g,'_'));
+  if(el) el.textContent = bebidas[nome];
+  atualizarTotal(); validar();
+};
 
 function renderPagamento(){
   const formas = cardapioAtual.formasPagamento||["Pix","Dinheiro","Cartão (na entrega)"];
   $('listaPagamento').innerHTML = formas.map((f,i)=>`
-    <button type="button" class="chip" data-i="${i}" data-forma="${f}">${iconePag(f)} ${f}</button>`).join('');
+    <button type="button" class="chip" data-forma="${f}">${iconePag(f)} ${f}</button>`).join('');
   $('listaPagamento').querySelectorAll('.chip').forEach(btn=>{
     btn.addEventListener('click',()=>{
       pagamentoSelecionado = btn.dataset.forma;
       $('listaPagamento').querySelectorAll('.chip').forEach(b=>b.classList.remove('selecionado'));
       btn.classList.add('selecionado');
-      const troco = $('campoTroco');
-      if(/dinheiro/i.test(pagamentoSelecionado)){ troco.classList.add('mostrar'); }
-      else { troco.classList.remove('mostrar'); }
+      $('campoTroco').classList.toggle('mostrar',/dinheiro/i.test(pagamentoSelecionado));
       validar();
     });
   });
 }
+function iconePag(n){ if(/pix/i.test(n)) return '⬡'; if(/cart/i.test(n)) return '💳'; return '💵'; }
 
-function iconePag(nome){
-  if(/pix/i.test(nome)) return '⬡';
-  if(/cart/i.test(nome)) return '💳';
-  return '💵';
-}
-
-/* ---- Total ---- */
 function atualizarTotal(){
   const t = totalGeral();
   $('valorTotal').textContent = fmt(t);
   $('totalParaTroco').textContent = fmt(t);
 }
 
-/* ---- Validação ---- */
 function validar(){
   const temItens = carrinho.length > 0;
-  const temMolho = !!molhoSelecionado;
-  const temBebida = !!bebidaSelecionada;
+  const temMolho = Object.values(molhos).some(q=>q>0);
   const temPag = !!pagamentoSelecionado;
   const temNome = $('campoNome').value.trim().length > 1;
   const temTel = $('campoTelefone').value.replace(/\D/g,'').length >= 10;
   const temRua = $('campoRua').value.trim().length > 2;
   const temNum = $('campoNumero').value.trim().length > 0;
   const temBairro = $('campoBairro').value.trim().length > 1;
-  const ok = temItens && temMolho && temBebida && temPag && temNome && temTel && temRua && temNum && temBairro;
-  $('botaoConfirmar').disabled = !ok;
+  $('botaoConfirmar').disabled = !(temItens&&temMolho&&temPag&&temNome&&temTel&&temRua&&temNum&&temBairro);
   atualizarTotal();
 }
+['campoNome','campoTelefone','campoRua','campoNumero','campoBairro'].forEach(id=>$(id).addEventListener('input',validar));
 
-['campoNome','campoTelefone','campoRua','campoNumero','campoBairro','valorTroco'].forEach(id=>{
-  $(id).addEventListener('input', validar);
-});
-
-/* ---- Autocomplete endereço ---- */
-const campoRua = $('campoRua');
-const campoBairro = $('campoBairro');
-const elSugestoes = $('sugestoesEndereco');
-let timer = null, ultimasSugestoes = [];
-
+/* Autocomplete SOMENTE Cacoal */
+const campoRua = $('campoRua'), campoBairro = $('campoBairro'), elSug = $('sugestoesEndereco');
+let timer=null, ultimasSug=[];
 campoRua.addEventListener('input',()=>{
   clearTimeout(timer);
-  const t = campoRua.value.trim();
-  if(t.length < 3){ elSugestoes.classList.remove('mostrar'); return; }
-  elSugestoes.innerHTML = '<div class="sugestao-carregando">Buscando...</div>';
-  elSugestoes.classList.add('mostrar');
-  timer = setTimeout(()=>buscarEnd(t), 600);
+  const t=campoRua.value.trim();
+  if(t.length<3){elSug.classList.remove('mostrar');return;}
+  elSug.innerHTML='<div class="sugestao-carregando">Buscando em Cacoal...</div>';
+  elSug.classList.add('mostrar');
+  timer=setTimeout(()=>buscarEnd(t),600);
 });
 async function buscarEnd(termo){
   try{
-    const url = `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=5&countrycodes=br&q=${encodeURIComponent(termo+', Cacoal, Rondônia')}`;
-    const dados = await fetch(url).then(r=>r.json());
-    ultimasSugestoes = dados;
-    if(!dados.length){ elSugestoes.innerHTML='<div class="sugestao-carregando">Nenhuma sugestão — pode digitar manualmente</div>'; return; }
-    elSugestoes.innerHTML = dados.map((d,i)=>`
+    const url=`https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=6&countrycodes=br&q=${encodeURIComponent(termo+', Cacoal, Rondônia, Brasil')}`;
+    const dados=await fetch(url).then(r=>r.json());
+    // Filtrar APENAS resultados de Cacoal
+    const filtrados=dados.filter(d=>{
+      const txt=(d.display_name||'').toLowerCase();
+      return txt.includes('cacoal');
+    });
+    ultimasSug=filtrados;
+    if(!filtrados.length){elSug.innerHTML='<div class="sugestao-carregando">Nenhum endereço encontrado em Cacoal — pode digitar manualmente</div>';return;}
+    elSug.innerHTML=filtrados.map((d,i)=>`
       <button type="button" class="sugestao-item" data-i="${i}">📍 <span>${d.display_name}</span></button>`).join('');
-    elSugestoes.querySelectorAll('.sugestao-item').forEach(btn=>{
+    elSug.querySelectorAll('.sugestao-item').forEach(btn=>{
       btn.addEventListener('click',()=>{
-        const d = ultimasSugestoes[+btn.dataset.i];
-        campoRua.value = d.address?.road || d.display_name.split(',')[0];
-        const b = d.address?.suburb || d.address?.neighbourhood || d.address?.city_district;
-        if(b) campoBairro.value = b;
-        elSugestoes.classList.remove('mostrar'); validar();
+        const d=ultimasSug[+btn.dataset.i];
+        campoRua.value=d.address?.road||d.display_name.split(',')[0];
+        const b=d.address?.suburb||d.address?.neighbourhood||d.address?.city_district;
+        if(b) campoBairro.value=b;
+        elSug.classList.remove('mostrar'); validar();
       });
     });
-  }catch{ elSugestoes.innerHTML='<div class="sugestao-carregando">Erro ao buscar — digite manualmente</div>'; }
+  }catch{elSug.innerHTML='<div class="sugestao-carregando">Erro ao buscar — digite manualmente</div>';}
 }
-document.addEventListener('click',e=>{ if(!e.target.closest('.campo-autocomplete')) elSugestoes.classList.remove('mostrar'); });
+document.addEventListener('click',e=>{if(!e.target.closest('.campo-autocomplete')) elSug.classList.remove('mostrar');});
 
-/* ---- Carregar cardápio ---- */
 async function carregar(){
   if(firebaseOk){
-    try{
-      const snap = await getDoc(doc(db,'config','cardapio'));
-      if(snap.exists()) cardapioAtual = snap.data();
-    }catch(e){ console.warn('cardápio padrão', e); }
+    try{ const s=await getDoc(doc(db,'config','cardapio')); if(s.exists()) cardapioAtual=s.data(); }
+    catch(e){ console.warn('cardápio padrão',e); }
   }
   renderCombos(); renderMolhos(); renderBebidas(); renderPagamento(); atualizarTotal();
 }
 carregar();
 
-/* ---- Envio ---- */
-$('botaoConfirmar').addEventListener('click', async ()=>{
-  if(!firebaseOk){ alert('Sistema não conectado ao banco. Avise o responsável.'); return; }
-  $('botaoConfirmar').disabled = true;
-  $('botaoConfirmar').textContent = 'Enviando...';
+$('botaoConfirmar').addEventListener('click',async()=>{
+  if(!firebaseOk){ alert('Sistema não conectado. Avise o responsável.'); return; }
+  $('botaoConfirmar').disabled=true; $('botaoConfirmar').textContent='Enviando...';
   try{
-    const beb = bebidaSelecionada && bebidaSelecionada.nome !== 'Sem bebida' ? bebidaSelecionada : null;
-    const subtotal = totalCarrinho() + (beb?.preco||0);
-    const taxa = cardapioAtual.taxaEntrega||0;
-    const total = subtotal + taxa;
-    const troco = /dinheiro/i.test(pagamentoSelecionado) ? ($('valorTroco').value || null) : null;
-    const pedido = {
-      cliente:{ nome: $('campoNome').value.trim(), telefone: $('campoTelefone').value.trim() },
-      itens: carrinho.map(i=>({nome:i.combo.nome, preco:i.combo.preco, qtd:i.qtd, subtotal:i.combo.preco*i.qtd})),
-      molho: molhoSelecionado,
-      bebida: beb ? {nome:beb.nome, preco:beb.preco} : null,
-      endereco:{
-        rua: campoRua.value.trim(),
-        numero: $('campoNumero').value.trim(),
-        bairro: campoBairro.value.trim(),
-        referencia: $('campoReferencia').value.trim()
-      },
-      pagamento: pagamentoSelecionado,
-      troco: troco ? parseFloat(troco) : null,
-      observacoes: $('campoObs').value.trim(),
-      subtotal, taxaEntrega: taxa, total,
-      status: 'novo',
-      origem: 'link_cliente',
-      criadoEm: serverTimestamp()
+    const molhosSelecionados=Object.entries(molhos).filter(([,q])=>q>0).map(([n,q])=>({nome:n,qtd:q}));
+    const bebidasSelecionadas=Object.entries(bebidas).filter(([,q])=>q>0).map(([n,q])=>{
+      const b=(cardapioAtual.bebidas||[]).find(x=>x.nome===n);
+      return {nome:n,qtd:q,preco:b?.preco||0,subtotal:(b?.preco||0)*q};
+    });
+    const subtotal=totalCarrinho()+totalBebidas();
+    const taxa=cardapioAtual.taxaEntrega||0;
+    const total=subtotal+taxa;
+    const troco=/dinheiro/i.test(pagamentoSelecionado)?($('valorTroco').value||null):null;
+    const pedido={
+      cliente:{nome:$('campoNome').value.trim(),telefone:$('campoTelefone').value.trim()},
+      itens:carrinho.map(i=>({nome:i.combo.nome,preco:i.combo.preco,qtd:i.qtd,subtotal:i.combo.preco*i.qtd})),
+      molhos:molhosSelecionados,
+      bebidas:bebidasSelecionadas,
+      endereco:{rua:campoRua.value.trim(),numero:$('campoNumero').value.trim(),bairro:campoBairro.value.trim(),referencia:$('campoReferencia').value.trim()},
+      pagamento:pagamentoSelecionado,
+      troco:troco?parseFloat(troco):null,
+      observacoes:$('campoObs').value.trim(),
+      subtotal,taxaEntrega:taxa,total,
+      status:'novo',origem:'link_cliente',criadoEm:serverTimestamp()
     };
-    await addDoc(collection(db,'pedidos'), pedido);
+    await addDoc(collection(db,'pedidos'),pedido);
     mostrarConfirmacao(pedido);
   }catch(e){
-    console.error(e);
-    alert('Não foi possível enviar. Verifique a internet e tente novamente.');
-    $('botaoConfirmar').disabled = false;
-    $('botaoConfirmar').textContent = 'Confirmar pedido';
+    console.error(e); alert('Não foi possível enviar. Tente novamente.');
+    $('botaoConfirmar').disabled=false; $('botaoConfirmar').textContent='Confirmar pedido';
   }
 });
 
 function mostrarConfirmacao(p){
-  const itensTexto = p.itens.map(i=>`${i.qtd}x ${i.nome}`).join(', ');
-  $('resumoFinal').innerHTML = `
-    <div><span>Itens</span><b>${itensTexto}</b></div>
-    <div><span>Molho</span><b>${p.molho}</b></div>
-    ${p.bebida?`<div><span>Bebida</span><b>${p.bebida.nome}</b></div>`:''}
+  const itens=p.itens.map(i=>`${i.qtd}x ${i.nome}`).join(', ');
+  const molhosTexto=p.molhos.map(m=>`${m.qtd}x ${m.nome}`).join(', ');
+  const bebidasTexto=p.bebidas.length?p.bebidas.map(b=>`${b.qtd}x ${b.nome}`).join(', '):'—';
+  $('resumoFinal').innerHTML=`
+    <div><span>Itens</span><b>${itens}</b></div>
+    <div><span>Molhos</span><b>${molhosTexto}</b></div>
+    <div><span>Bebidas</span><b>${bebidasTexto}</b></div>
     <div><span>Endereço</span><b>${p.endereco.rua}, ${p.endereco.numero}</b></div>
-    <div><span>Pagamento</span><b>${p.pagamento}${p.troco?` · troco pra ${fmt(p.troco)}`:''}</b></div>
+    <div><span>Pagamento</span><b>${p.pagamento}${p.troco?` · nota de ${fmt(p.troco)}`:''}</b></div>
     <div><span>Taxa de entrega</span><b>${fmt(p.taxaEntrega)}</b></div>
-    <div class="total-linha"><span>Total</span><b>${fmt(p.total)}</b></div>
-  `;
+    <div class="total-linha"><span>Total</span><b>${fmt(p.total)}</b></div>`;
   $('overlaySucesso').classList.add('mostrar');
 }
 $('botaoNovoPedido').addEventListener('click',()=>location.reload());
