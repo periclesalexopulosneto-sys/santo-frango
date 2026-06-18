@@ -178,8 +178,27 @@ footer{text-align:center;padding:18px;color:var(--creme-fraco);font-size:11px;}
     </label>
     <div class="linha-dupla">
       <label>Número<input type="text" id="campoNumero" placeholder="Nº" inputmode="numeric"></label>
-      <label>Bairro<input type="text" id="campoBairro" placeholder="Bairro"></label>
+      <label>Bairro
+        <select id="campoBairro" style="width:100%;margin-top:6px;background:var(--superficie);border:1.5px solid var(--borda);border-radius:var(--raio-sm);padding:13px 14px;color:var(--creme);font-family:var(--fonte-corpo);font-size:15px;">
+          <option value="">Selecione...</option>
+          <option>Alpha Parque</option><option>Alphaville</option><option>Balneário Arco-Íris</option>
+          <option>Centro</option><option>Chácaras Brizon</option><option>Conjunto Halley</option>
+          <option>Eldorado</option><option>Floresta</option><option>Habitar Brasil</option>
+          <option>Habitar Brasil II</option><option>Incra</option><option>Industrial</option>
+          <option>Jardim Bandeirantes</option><option>Jardim Clodoaldo</option><option>Jardim Itália I</option>
+          <option>Jardim Itália II</option><option>Jardim Limoeiro</option><option>Jardim São Pedro I</option>
+          <option>Jardim São Pedro II</option><option>Jardim Saúde</option><option>Josino Brito</option>
+          <option>Liberdade</option><option>Morada do Bosque</option><option>Morada do Sol</option>
+          <option>Nova Esperança</option><option>Novo Cacoal</option><option>Novo Horizonte</option>
+          <option>Parque Fortaleza</option><option>Princesa Isabel</option>
+          <option>Residencial Parque Alvorada</option><option>Residencial Parque Brizon</option>
+          <option>Santo Antônio</option><option>Sete de Setembro</option><option>Sociedade Bela Vista</option>
+          <option>Teixeirão</option><option>Village do Sol</option><option>Village do Sol II</option>
+          <option>Vista Alegre</option><option>Outro bairro</option>
+        </select>
+      </label>
     </div>
+    <div id="taxaBloco" style="display:none;margin-top:10px;border-radius:10px;padding:12px 16px;font-weight:700;align-items:center;gap:10px;font-size:14px;"></div>
     <label>Ponto de referência <span class="opcional">(opcional)</span>
       <input type="text" id="campoReferencia" placeholder="Ex: casa amarela, perto do mercado">
     </label>
@@ -289,7 +308,7 @@ function totalBebidas(){
     return s + (bebidas[b.nome]||0) * (b.preco||0);
   },0);
 }
-function totalGeral(){ return totalCarrinho() + totalBebidas() + (cardapioAtual.taxaEntrega||0); }
+function totalGeral(){ return totalCarrinho() + totalBebidas() + taxaBairroAtual; }
 
 function renderCarrinho(){
   const el = $('listaCarrinho');
@@ -409,11 +428,15 @@ function validar(){
   const temTel = $('campoTelefone').value.replace(/\D/g,'').length >= 10;
   const temRua = $('campoRua').value.trim().length > 2;
   const temNum = $('campoNumero').value.trim().length > 0;
-  const temBairro = $('campoBairro').value.trim().length > 1;
+  const temBairro = $('campoBairro').value.trim().length > 0;
   $('botaoConfirmar').disabled = !(temItens&&temMolho&&temPag&&temNome&&temTel&&temRua&&temNum&&temBairro);
   atualizarTotal();
 }
-['campoNome','campoTelefone','campoRua','campoNumero','campoBairro'].forEach(id=>$(id).addEventListener('input',validar));
+['campoNome','campoTelefone','campoRua','campoNumero'].forEach(id=>$(id).addEventListener('input',validar));
+$('campoBairro').addEventListener('change', function(){
+  mostrarTaxaBairro(this.value);
+  validar();
+});
 
 /* Autocomplete SOMENTE Cacoal */
 const campoRua = $('campoRua'), campoBairro = $('campoBairro'), elSug = $('sugestoesEndereco');
@@ -452,6 +475,60 @@ async function buscarEnd(termo){
 }
 document.addEventListener('click',e=>{if(!e.target.closest('.campo-autocomplete')) elSug.classList.remove('mostrar');});
 
+
+/* ---- TAXAS POR BAIRRO ---- */
+let taxaBairroAtual = 0;
+const TAXAS_BAIRRO = {
+  "Alpha Parque":{gratis:false,taxa:6},"Alphaville":{gratis:false,taxa:8},
+  "Balneário Arco-Íris":{gratis:false,taxa:10},"Centro":{gratis:true,taxa:5},
+  "Chácaras Brizon":{gratis:false,taxa:9},"Conjunto Halley":{gratis:false,taxa:7},
+  "Eldorado":{gratis:false,taxa:6},"Floresta":{gratis:false,taxa:6},
+  "Habitar Brasil":{gratis:false,taxa:7},"Habitar Brasil II":{gratis:false,taxa:7},
+  "Incra":{gratis:false,taxa:8},"Industrial":{gratis:false,taxa:6},
+  "Jardim Bandeirantes":{gratis:false,taxa:6},"Jardim Clodoaldo":{gratis:false,taxa:6},
+  "Jardim Itália I":{gratis:false,taxa:7},"Jardim Itália II":{gratis:false,taxa:7},
+  "Jardim Limoeiro":{gratis:false,taxa:8},"Jardim São Pedro I":{gratis:false,taxa:7},
+  "Jardim São Pedro II":{gratis:false,taxa:7},"Jardim Saúde":{gratis:false,taxa:6},
+  "Josino Brito":{gratis:false,taxa:6},"Liberdade":{gratis:false,taxa:6},
+  "Morada do Bosque":{gratis:false,taxa:8},"Morada do Sol":{gratis:false,taxa:8},
+  "Nova Esperança":{gratis:false,taxa:7},"Novo Cacoal":{gratis:false,taxa:6},
+  "Novo Horizonte":{gratis:false,taxa:7},"Parque Fortaleza":{gratis:false,taxa:8},
+  "Princesa Isabel":{gratis:false,taxa:6},"Residencial Parque Alvorada":{gratis:false,taxa:7},
+  "Residencial Parque Brizon":{gratis:false,taxa:7},"Santo Antônio":{gratis:false,taxa:6},
+  "Sete de Setembro":{gratis:false,taxa:8},"Sociedade Bela Vista":{gratis:false,taxa:8},
+  "Teixeirão":{gratis:false,taxa:7},"Village do Sol":{gratis:false,taxa:7},
+  "Village do Sol II":{gratis:false,taxa:8},"Vista Alegre":{gratis:false,taxa:7},
+  "Outro bairro":{gratis:false,taxa:8}
+};
+
+function mostrarTaxaBairro(bairro){
+  const bloco = document.getElementById('taxaBloco');
+  if(!bairro){ bloco.style.display='none'; taxaBairroAtual=0; atualizarTotal(); return; }
+
+  // Tenta pegar do cardápio (admin pode ter atualizado)
+  let info = null;
+  if(cardapioAtual.bairros){
+    const b = cardapioAtual.bairros.find(b=>b.nome===bairro);
+    if(b) info = b;
+  }
+  if(!info) info = TAXAS_BAIRRO[bairro] || {gratis:false, taxa:6};
+
+  taxaBairroAtual = info.gratis ? 0 : (info.taxa || 0);
+  bloco.style.display = 'flex';
+
+  if(info.gratis){
+    bloco.style.background = 'rgba(122,154,82,0.15)';
+    bloco.style.border = '1.5px solid #7A9A52';
+    bloco.innerHTML = '🎉 <span>Taxa de entrega: <span style="text-decoration:line-through;color:var(--creme-fraco);font-family:var(--fonte-mono);">R$ '+info.taxa.toFixed(2).replace('.',',')+'</span> <span style="color:#7A9A52;">✓ GRÁTIS</span></span>';
+  } else {
+    bloco.style.background = 'rgba(232,163,61,0.08)';
+    bloco.style.border = '1.5px solid var(--borda)';
+    bloco.innerHTML = '🛵 <span>Taxa de entrega: <span style="color:var(--dourado-claro);font-family:var(--fonte-mono);">R$ '+taxaBairroAtual.toFixed(2).replace('.',',')+'</span></span>';
+  }
+  atualizarTotal();
+}
+/* ---- FIM TAXAS ---- */
+
 async function carregar(){
   if(firebaseOk){
     try{ const s=await getDoc(doc(db,'config','cardapio')); if(s.exists()) cardapioAtual=s.data(); }
@@ -471,7 +548,7 @@ $('botaoConfirmar').addEventListener('click',async()=>{
       return {nome:n,qtd:q,preco:b?.preco||0,subtotal:(b?.preco||0)*q};
     });
     const subtotal=totalCarrinho()+totalBebidas();
-    const taxa=cardapioAtual.taxaEntrega||0;
+    const taxa=taxaBairroAtual;
     const total=subtotal+taxa;
     const troco=/dinheiro/i.test(pagamentoSelecionado)?($('valorTroco').value||null):null;
     const pedido={
@@ -483,7 +560,7 @@ $('botaoConfirmar').addEventListener('click',async()=>{
       pagamento:pagamentoSelecionado,
       troco:troco?parseFloat(troco):null,
       observacoes:$('campoObs').value.trim(),
-      subtotal,taxaEntrega:taxa,total,
+      subtotal,taxaEntrega:taxa,taxaGratis:taxaBairroAtual===0&&$('campoBairro').value!=='',total,
       status:'novo',origem:'link_cliente',criadoEm:serverTimestamp()
     };
     await addDoc(collection(db,'pedidos'),pedido);
