@@ -335,14 +335,14 @@ window.alterarQtd = (i,d)=>{ carrinho[i].qtd=Math.max(1,carrinho[i].qtd+d); rend
 window.removerItem = i=>{ carrinho.splice(i,1); renderCarrinho(); validar(); };
 
 function adicionarCombo(combo){
-  const ex = carrinho.find(c=>c.combo.id===combo.id);
+  const ex = carrinho.find(c=>c.combo.nome===combo.nome);
   if(ex) ex.qtd++; else carrinho.push({combo,qtd:1});
   renderCarrinho(); validar();
 }
 
 function renderCombos(){
   const lista = (cardapioAtual.combos||[]).filter(c=>c.disponivel!==false);
-  $('listaCombos').innerHTML = lista.map(c=>`
+  $('listaCombos').innerHTML = lista.map((c,i)=>`
     <div class="cartao-combo">
       <span class="info">
         <span class="nome">${c.nome}</span>
@@ -352,10 +352,10 @@ function renderCombos(){
         ${c.precoOriginal?`<span class="preco-original">${fmt(c.precoOriginal)}</span>`:''}
         <span class="preco">${fmt(c.preco)}</span>
       </span>
-      <button class="btn-adicionar" type="button" data-id="${c.id}">+ Adicionar</button>
+      <button class="btn-adicionar" type="button" data-i="${i}">+ Adicionar</button>
     </div>`).join('');
   $('listaCombos').querySelectorAll('.btn-adicionar').forEach(btn=>{
-    btn.addEventListener('click',()=>{ const c=lista.find(x=>x.id===btn.dataset.id); if(c) adicionarCombo(c); });
+    btn.addEventListener('click',()=>{ const c=lista[+btn.dataset.i]; if(c) adicionarCombo(c); });
   });
 }
 
